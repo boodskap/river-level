@@ -2,8 +2,10 @@
 
 A small solar unit that you can print and build yourself. It hangs from a bridge or a pole arm over a river, a canal or a drain. It measures the distance down to the water with ultrasound, and works out **the level, how fast the water rises, and when it stands too high**. It sends by LoRa to a [receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform.
 
-> [!IMPORTANT]
-> This is a proof of concept. The program compiles for the board and is tested against a pretend river on a computer, but nothing has been printed, wired or run on a real board, and no river has been measured. Have someone qualified check the design, the wiring and the mounting before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+>
+> Have someone qualified check the mounting before you use it.
 
 **Who it is for:** irrigation and water departments, municipalities, farms and canal users, hydropower and water works, fish farms, researchers, schools and universities. It suits open water with a bridge, a jetty or a pole beside it.
 
