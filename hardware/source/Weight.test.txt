@@ -1,0 +1,70 @@
+{
+ "title": "Weight for years",
+ "format": "5.159",
+ "target": 2,
+ "body": "head",
+ "inputs": [],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1qyucz2166136261;axis=z;parts=4q21q,1,0 4wbxa,1,1 4yx05,2,2 5gjkq,1,0 acm94,1,0 ddtuj,1,0 eyp3a,1,1 f15ex,1,0 i603r,1,0 n3jws,1,0 ojxsz,1,1 qls5a,1,1 rvfg0,1,0 skaq5,2,2 stak5,1,0 uojy0,5,0 xv9kv,4,0;4wbxa:contact=-37,114,-17.9,17.9 -27,27,-17.9,17.9 -46,0,-46,-4.4;4yx05:contact=-37,114,53,89,71,107 -27,27,26,26,27,27 -46,0,-38.5,-38.5,-20.5,-20.5;eyp3a:contact=-37,114,-16.5,16.5 -27,27,-16.5,16.5 -46,0,-12,-8;ojxsz:contact=-37,114,-37,37 -27,27,-23,23 -46,0,0,0;qls5a:contact=-37,114,45,114 -27,27,-12.5,12.5 -46,0,-42,-17;skaq5:contact=-37,114,53,89,71,107 -27,27,-27,-27,27,27 -46,0,-38.5,-38.5,-20.5,-20.5;qls5a:material=Mild steel;4wbxa:layout=2300,0,0,0,-36.7,151,54,46;#=l8ho02",
+  "touches": "0=1;0:skaq5=1;1=1;1:skaq5=1;2=1;2:skaq5=1;3=1;3:skaq5=1;4=0.59;4:qls5a=0.43;5=0.69;5:4wbxa=0.57",
+  "strength": "formed=",
+  "answer": "source=d1lekonr2166136261;axis=z;solid=4216288507;strength=3294600712;up=[0,0,1];asked=3230243107;seconds=32",
+  "edges": "9xujjd=x 0~0 -16.4~16.4 middle min0:7.04 max1:-7.04,y 0~0 -17.4~17.4 middle max0:-7.04 min2:7.04,z 41.4~41.4 -8~0 near max:0 max:0|second_bridge flat [-0.71,0.71,0] from [7.04,-17,-12.4] to [17,-7.04,0] 0t7z-lpm3-140-@8gjw|second_bridge flat [0.71,0.71,0] from [-17,-17,-12.4] to [-7.04,-7.04,0] 0t7z-lpm3-140-@fi7i|second_bridge flat [0.71,-0.71,0] from [-17,7.04,-12.4] to [-7.04,17,0] 0t7z-lpm3-140-@gyw8"
+ },
+ "partBox": [
+  [-37,-27,-46],
+  [114,27,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Near bolt, front",
+   "faces": [
+    "bolts hole [0,1,0] from [58.75,-26,-32.75] to [65.25,-13,-26.25] 0t7z-lbb2-314-zs5y-68sn-@w7e3"
+   ]
+  },
+  {
+   "name": "Near bolt, back",
+   "faces": [
+    "bolts hole [0,1,0] from [58.75,13,-32.75] to [65.25,26,-26.25] 0t7z-bkrc-314-zs5y-68sn-@w7e3"
+   ]
+  },
+  {
+   "name": "Far bolt, front",
+   "faces": [
+    "bolts hole [0,1,0] from [94.75,-26,-32.75] to [101.25,-13,-26.25] 0t7z-em1k-314-68sn-zs5y-@dvus"
+   ]
+  },
+  {
+   "name": "Far bolt, back",
+   "faces": [
+    "bolts hole [0,1,0] from [94.75,13,-32.75] to [101.25,26,-26.25] 0t7z-seke-314-68sn-zs5y-@dvus"
+   ]
+  },
+  {
+   "name": "Tube",
+   "faces": [
+    "room flat [0,0,-1] from [-37,-27,-17] to [114,27,-17] 0t7z-lpm3-52-@69vo"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Push on the case",
+   "faces": [
+    "screws hole [0,0,-1] from [-16.4,14.6,-8] to [-13.6,17.4,0] 0t7z-bkrc-314-5p57-x10l-@p8lg",
+    "screws hole [0,0,-1] from [13.6,14.6,-8] to [16.4,17.4,0] 0t7z-seke-314-bbxg-ll88-@qtuz",
+    "screws hole [0,0,-1] from [13.6,-17.4,-8] to [16.4,-14.6,0] 0t7z-em1k-314-x10l-5p57-@pldu",
+    "screws hole [0,0,-1] from [-16.4,-17.4,-8] to [-13.6,-14.6,0] 0t7z-lbb2-314-ll88-bbxg-@nujd"
+   ],
+   "through": [0,0,"41.4 mm"],
+   "force": [0,0,"-10 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Sensor nut" {
+  bought
+  designation "The plastic nut that comes with the ultrasonic sensor"
+  mass 3 g
+  color "#3a3d40"
+  sketch plan on xy { nut = ngon(8, across: 33 mm, turn: 22.5 deg) - circle(d: 29.4 mm) }
+  nut = extrude(plan, 4 mm)
+  frame foot = place(nut.bottom, at: [0, 0])
+}

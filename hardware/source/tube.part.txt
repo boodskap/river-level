@@ -1,0 +1,16 @@
+partdown 3
+part "Square tube" {
+  bought
+  designation "Galvanised steel tube, square, 25 x 25 x 2 mm, with a plastic cap at each end"
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#a9afb3"
+  param size = 25 mm in 25..25.4 mm "Outside"
+  param length = 300 mm in 100..2000 mm "Length shown"
+  // The real one is as long as the bridge needs. Only its end is drawn
+  sketch plan on xy { ring = rect(size, size, corner: 2 mm) - rect(size - 4 mm, size - 4 mm) }
+  tube_body = extrude(plan, length)
+  frame across = place(origin: [0, 0, 17 mm], z: [0, 1, 0], x: [0, 0, 1])
+  sketch bolt_plan on across { bolts = repeat(circle(d: 6.5 mm), at: [[0, 0], [36 mm, 0]]) }
+  bolts = cut(bolt_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

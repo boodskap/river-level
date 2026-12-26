@@ -1,0 +1,17 @@
+partdown 3
+part "Bolt" {
+  bought
+  designation "M6 x 65 mm stainless hex bolt with a wide washer"
+  mass 18 g
+  color "#c3c8cc"
+  // x is the bolt's axis from under the head's washer. 52 mm of print and tube lie between the washers
+  let grip = 52 mm
+  sketch shank_plan on xy { shank = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 63.4 mm, down: true)
+  sketch washer_plan on xy { washer = circle(d: 18 mm) }
+  washer = extrude(washer_plan, 1.6 mm)
+  sketch head_plan on xy(1.6 mm) { head = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 4 mm)
+  frame nut_side = place(origin: [0, 0, -grip], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

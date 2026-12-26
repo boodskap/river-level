@@ -1,0 +1,20 @@
+partdown 3
+part "Ultrasonic sensor" {
+  bought
+  designation "DYP-A01ANYUB-V2.0 with its horn, also sold as A01NYUB or SEN0313"
+  mass 60 g
+  color "#2b2d2f"
+  // rough: main sizes measured in a 3D model that is passed round for this sensor. Measure yours
+  // The horn points along -z, and z = 0 is the flange's upper face
+  sketch thread_plan on xy(-1 mm) { thread = circle(d: 29.2 mm) }
+  thread = extrude(thread_plan, 13.6 mm)
+  sketch flange_plan on xy { flange = ngon(8, across: 33 mm) }
+  flange = extrude(flange_plan, 4 mm, down: true)
+  sketch collar_plan on xy(-5 mm) { collar = ngon(8, across: 30 mm) }
+  collar = extrude(collar_plan, 3 mm, down: true)
+  sketch horn_plan on xz { half = polygon([[0, -3 mm], [12 mm, -3 mm], [12 mm, -26 mm], [15.3 mm, -50.7 mm], [14.3 mm, -51.9 mm], [13.4 mm, -51.9 mm], [10 mm, -20 mm], [10 mm, -11 mm], [0, -11 mm]]) }
+  horn = revolve(horn_plan, axis: y)
+  sketch back_plan on thread.top { back = circle(d: 25 mm) }
+  back = cut(back_plan, depth: 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

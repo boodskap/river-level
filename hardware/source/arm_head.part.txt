@@ -1,0 +1,66 @@
+partdown 3
+part "Arm head" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#4f7fb0"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param tube = 25 mm in 25..25.4 mm "Outside of the square tube"
+  param thread_d = 30 mm in 29.6..31 mm "Hole for the sensor's thread"
+  param nut_across = 34 mm in 33.4..35 mm "Room for the sensor's nut, across its flats"
+  let thick = 17 mm
+  let web = 5 mm
+  let width = 54 mm
+  let near = -37 mm
+  let far = 114 mm
+  let rib = 14 mm
+  let room_width = 39 mm
+  let gap = tube + 1 mm
+  let stop_at = 34 mm
+  // The cheeks end before the plate's rounded corners begin to curve in
+  let cheek_end = far - 6 mm
+  let tube_from = 44 mm
+  let low = -thick - gap - 3 mm
+  let bolt_z = -thick - tube / 2
+
+  // One thick plate: the case stands on one end, and the tube is bolted under the other
+  sketch plate_plan on xy { outline = polygon([[near, -width / 2], [far, -width / 2], [far, width / 2], [near, width / 2]], corner: 8 mm) }
+  plate = extrude(plate_plan, thick, down: true)
+  // Side walls: low ribs beside the sensor, which stiffen the plate, then deep cheeks beside the tube
+  sketch cheek_side on xz(-width / 2 + 1 mm) {
+    side = polygon([[near + 6 mm, -thick + 1 mm], [near + 6 mm, -thick - 6 mm], [near + 14 mm, -thick - rib], [stop_at - 12 mm, -thick - rib], [stop_at + 4 mm, low], [cheek_end - 8 mm, low], [cheek_end, low + 8 mm], [cheek_end, -thick + 1 mm]])
+  }
+  cheeks = extrude(cheek_side, width - 2 mm)
+  // Room for the sensor between the ribs, open at the near end. A solid wall stays between it and the tube
+  sketch room_plan on xy(-thick) { room = rect(stop_at - near + 40 mm, room_width, center: [(stop_at + near - 40 mm) / 2, 0], corner: 8 mm) }
+  room = cut(room_plan, depth: 40 mm)
+  // Channel for the tube, open below and at the far end
+  sketch channel_plan on yz(far + 1 mm) { channel = rect(gap, gap + 10 mm, center: [0, -thick - gap / 2 - 5 mm]) }
+  channel = cut(channel_plan, depth: far + 1 mm - tube_from)
+  // Two M6 bolts go through the cheeks and the tube
+  bolts = hole(cheeks.front, at: [[62 mm, bolt_z], [98 mm, bolt_z]], d: 6.5 mm)
+  // Four M2.5 x 14 mm screws go up into the case's base. Their heads are sunk
+  sketch head_plan on plate.bottom { heads = repeat(circle(d: 5.8 mm), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]]) }
+  heads = cut(head_plan, depth: thick - 8 mm)
+  screws = hole(plate.top, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm)
+  // Eight-sided pocket that keeps the sensor's nut from turning. The case closes it
+  sketch nut_plan on plate.top { nut = ngon(8, across: nut_across, turn: 22.5 deg) }
+  nut_pocket = cut(nut_plan, depth: thick - web)
+  // why: the pocket prints upside down. These two thin steps let each layer bridge in straight lines, so it needs no supports
+  sketch bridge_plan on plate.top { strip = ngon(8, across: nut_across, turn: 22.5 deg) & rect(50 mm, thread_d) }
+  first_bridge = cut(bridge_plan, depth: thick - web + 0.2 mm)
+  sketch square_plan on plate.top { square = ngon(8, across: nut_across, turn: 22.5 deg) & rect(thread_d, thread_d) }
+  second_bridge = cut(square_plan, depth: thick - web + 0.4 mm)
+  // The sensor's thread comes up from below
+  sensor_hole = hole(plate.top, at: [0, 0], d: thread_d)
+  // Steel wire through here to the bridge catches the unit if something breaks
+  frame wire_side = place(origin: [0, -width / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch wire_plan on wire_side { wire = circle(d: 5 mm, center: [-29 mm, -9 mm]) }
+  wire_hole = cut(wire_plan)
+
+  frame seat = place(plate.top, at: [0, 0])
+  frame sensor_seat = place(origin: [0, 0, -thick], z: [0, 0, -1], x: [1, 0, 0])
+  frame tube_seat = place(origin: [tube_from + 1 mm, 0, bolt_z], z: [1, 0, 0], x: [0, 0, 1])
+  frame bolt_seats = place(origin: [62 mm, -width / 2 + 1 mm, bolt_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt_seats_far = place(origin: [98 mm, -width / 2 + 1 mm, bolt_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [70 mm, 0])
+}

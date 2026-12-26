@@ -1,0 +1,45 @@
+{
+ "model": "model.json", "out": "out",
+ "looks": {"tray": "teal", "head": "blue", "panel": "solar_panel", "battery": "lipo", "radio": "pcb_black", "lora": "pcb_black", "board": "pcb", "*_plug": "cream", "heat_switch": "cream", "ultrasonic": "black", "sensor_nut": "dark", "tube": "steel", "bolt_*": "metal", "nut_*": "metal"},
+ "cutaway": {
+  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "head", "panel"],
+  "plane": {"axis": "y", "at": 0, "remove": "-"},
+  "view": [0.4, -1, 0.25],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery", "l"],
+   "hood": ["Printed hood", "sheds rain", "l"],
+   "board": ["Circuit board", "switches the sensor", "r"],
+   "lora": ["XIAO + LoRa radio", "sends the level", "r"],
+   "battery": ["LiPo battery", "under the tray", "l"],
+   "head": ["Arm head", "printed, holds it all", "r"],
+   "sensor_nut": ["Sensor's nut", "in its pocket", "l"],
+   "ultrasonic": ["Ultrasonic sensor", "points at the water", "l"],
+   "bolt_near": ["Two M6 bolts", "through the tube", "r"],
+   "tube": ["Steel tube", "to the bridge or pole", "r"]
+  }
+ },
+ "exploded": {
+  "hide": [],
+  "view": [0.6, -1, 0.5],
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["radio", "lora"], ["battery_plug", "solar_plug", "heat_plug", "sensor_plug"], "board", "tray", ["battery", "heat_switch"], "base", "sensor_nut", "head", ["ultrasonic", "bolt_near", "bolt_far", "nut_near", "nut_far", "tube"]],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed"],
+   "spacers": ["Spacers, wire sleeve", "printed, air gap for cooling"],
+   "hood": ["Hood", "printed"],
+   "radio": ["XIAO nRF52840", "runs the program", "r"],
+   "lora": ["LoRa radio", "Wio-SX1262, same kit", "l"],
+   "sensor_plug": ["Sensor's plug", "JST XH, 4 pins", "l"],
+   "board": ["Circuit board", "hardware/pcb", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "sensor_nut": ["Sensor's nut", "comes with the sensor"],
+   "head": ["Arm head", "printed"],
+   "bolt_near": ["Two M6 × 65 bolts", "washers, locking nuts"],
+   "tube": ["Square steel tube", "25 × 25 × 2 mm, bought"],
+   "ultrasonic": ["Ultrasonic sensor", "A01NYUB, with its horn"]
+  }
+ }
+}
